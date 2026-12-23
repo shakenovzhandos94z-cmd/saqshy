@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saqshy — AI-защитник от мошенников для всей семьи</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">🛡️ <strong>Saqshy</strong><span class="kz">Сақшы</span></div>
+  <div class="tagline">Проверь сообщение или ссылку — поймёт даже бабушка</div>
+  <button id="langBtn" class="lang">RU</button>
+</header>
+
+<main>
+  <section class="input-card">
+    <h2 data-ru="Что проверить?" data-kz="Немен тексеру керек?">Что проверить?</h2>
+    <textarea id="payload" rows="6"
+      placeholder="Вставьте СМС, сообщение из WhatsApp/Telegram или ссылку…&#10;Например: «Ваша карта Kaspi заблокирована, перейдите для разблокировки: http://kaspi-kz.com/unblk»"></textarea>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="useLLM"> <span data-ru="Объяснение с ИИ (если настроен ключ)" data-kz="Жасанды интелмент түсіндірмесі">Объяснение с ИИ (если настроен ключ)</span></label>
+      <button id="checkBtn" class="primary" data-ru="Проверить" data-kz="Тексеру">Проверить</button>
+    </div>
+  </section>
+
+  <section id="result" class="result hidden" aria-live="polite">
+    <div class="verdict">
+      <div id="gauge" class="gauge"><div id="gaugeFill" class="gauge-fill"></div></div>
+      <div>
+        <div id="riskLabel" class="risk-label"></div>
+        <div id="scoreNum" class="score-num"></div>
+      </div>
+    </div>
+
+    <h3 data-ru="Почему так решили" data-kz="Неге олай шештік">Почему так решили</h3>
+    <ul id="reasons" class="reasons"></ul>
+
+    <h3 data-ru="Что делать" data-kz="Не істеу керек">Что делать</h3>
+    <ol id="advice" class="advice"></ol>
+
+    <details id="llmBox" class="hidden">
+      <summary data-ru="Развёрнутое объяснение (ИИ)" data-kz="Толық түсіндіру (ЖИ)">Развёрнутое объяснение (ИИ)</summary>
+      <p id="llmText"></p>
+    </details>
+  </section>
+
+  <section class="examples">
+    <h3 data-ru="Попробуй на примерах" data-kz="Мысалмен сынап көр">Попробуй на примерах</h3>
+    <div id="chips" class="chips"></div>
+  </section>
+</main>
+
+<footer>
+  <p data-ru="Saqshy · ForgeHacks December 2026 · правила — в GitHub. Это инструмент проверки, а не юридический совет." data-kz="Saqshy · ForgeHacks December 2026 · ережелер GitHub-та. Бұл заңды кеңес емес.">
+  Saqshy · ForgeHacks December 2026 · правила — в GitHub. Это инструмент проверки, а не юридический совет.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
