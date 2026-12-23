@@ -9,6 +9,12 @@
 > Russian or Kazakh. An optional LLM layer adds a human-language explanation — but
 > **the verdict never depends on the model**: it is computed offline and deterministically.
 
+## It looks like this
+
+| Critical scam (RU) | Benign message — no false alarm | Full KZ interface |
+|---|---|---|
+| ![critical](docs/screenshots/critical.png) | ![clean](docs/screenshots/clean.png) | ![kz](docs/screenshots/kz.png) |
+
 ## Why this exists
 
 Scam templates in KZ/CIS are local: "kaspi-картаны blocked", SMS-code theft, fake
